@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
-import org.testcontainers.containers.PostgreSQLContainer;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -27,10 +26,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         "spring.flyway.enabled=true"
 })
 class LedgerIdempotencyTest {
-
-    // 1. The real Postgres database the test runs against
-
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
 
     // 2. The things the test needs access to
     @Autowired LedgerService ledgerService;

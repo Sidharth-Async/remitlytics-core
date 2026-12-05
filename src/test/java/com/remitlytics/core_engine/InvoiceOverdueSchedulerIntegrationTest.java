@@ -50,6 +50,9 @@ class InvoiceOverdueSchedulerIntegrationTest {
     @Autowired
     private ClientRepository clientRepository;
 
+    @Autowired
+    private ApiKeyRepository apiKeyRepository;
+
     private Tenant testTenant;
     private Client testClient;
 
@@ -59,6 +62,7 @@ class InvoiceOverdueSchedulerIntegrationTest {
         invoiceRepository.deleteAll();
         clientRepository.deleteAll();
         organizationRepository.deleteAll();
+        apiKeyRepository.deleteAll();
         tenantRepository.deleteAll();
 
         testTenant = new Tenant();

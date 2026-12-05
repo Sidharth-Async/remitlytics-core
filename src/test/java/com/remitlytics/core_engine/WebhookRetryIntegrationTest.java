@@ -5,6 +5,7 @@ import com.remitlytics.core_engine.dto.WebhookPayload;
 import com.remitlytics.core_engine.model.entities.Tenant;
 import com.remitlytics.core_engine.model.entities.WebhookDeliveryLog;
 import com.remitlytics.core_engine.model.enums.DeliveryStatus;
+import com.remitlytics.core_engine.repository.ApiKeyRepository;
 import com.remitlytics.core_engine.repository.TenantRepository;
 import com.remitlytics.core_engine.repository.WebhookDeliveryLogRepository;
 import com.remitlytics.core_engine.service.WebhookDispatcherService;
@@ -58,11 +59,15 @@ class WebhookRetryIntegrationTest {
     @Autowired
     private TenantRepository tenantRepository;
 
+    @Autowired
+    private ApiKeyRepository apiKeyRepository;
+
     private Tenant testTenant;
 
     @BeforeEach
     void setUp() {
         deliveryLogRepository.deleteAll();
+        apiKeyRepository.deleteAll();
         tenantRepository.deleteAll();
 
         testTenant = new Tenant();

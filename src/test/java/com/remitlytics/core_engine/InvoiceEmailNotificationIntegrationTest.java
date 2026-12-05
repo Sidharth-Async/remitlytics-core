@@ -55,6 +55,9 @@ class InvoiceEmailNotificationIntegrationTest {
     private TenantRepository tenantRepository;
 
     @Autowired
+    private ApiKeyRepository apiKeyRepository;
+
+    @Autowired
     private OrganizationRepository organizationRepository;
 
     @Autowired
@@ -65,6 +68,7 @@ class InvoiceEmailNotificationIntegrationTest {
 
     @BeforeEach
     void setUp() {
+        apiKeyRepository.deleteAll();
         invoiceRepository.deleteAll();
         clientRepository.deleteAll();
         organizationRepository.deleteAll();

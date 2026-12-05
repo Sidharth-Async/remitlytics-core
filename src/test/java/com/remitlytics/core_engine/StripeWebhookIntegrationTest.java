@@ -68,6 +68,9 @@ class StripeWebhookIntegrationTest {
     @Autowired
     private ClientRepository clientRepository;
 
+    @Autowired
+    private ApiKeyRepository apiKeyRepository;
+
     private Tenant testTenant;
     private Client testClient;
     private Invoice testInvoice;
@@ -79,6 +82,7 @@ class StripeWebhookIntegrationTest {
         invoiceRepository.deleteAll();
         clientRepository.deleteAll();
         organizationRepository.deleteAll();
+        apiKeyRepository.deleteAll();
         tenantRepository.deleteAll();
 
         testTenant = new Tenant();
