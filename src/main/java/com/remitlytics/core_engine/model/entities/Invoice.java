@@ -14,7 +14,9 @@ import java.util.UUID;
 @Entity
 @Getter
 @Setter
-@Table(name = "invoices")
+@Table(name = "invoices", indexes = {
+        @Index(name = "idx_invoices_tenant_id", columnList = "tenant_id")
+})
 public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
